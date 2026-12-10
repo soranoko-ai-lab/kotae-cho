@@ -46,6 +46,8 @@ header.top{background:var(--sky);padding-top:max(12px,env(safe-area-inset-top,0p
 .say{font-size:15px;color:var(--soft);margin:0 0 12px}
 .today h1{font-weight:900;font-size:clamp(28px,4.6vw,44px);line-height:1.2;letter-spacing:-.01em;margin:0 0 14px;text-wrap:balance}
 .go{display:inline-flex;align-items:center;gap:8px;border:0;background:var(--ink);color:#fff;border-radius:999px;padding:12px 22px;min-height:48px;font-weight:700;font-size:16px}
+.vid{display:flex;align-items:center;gap:14px;margin:6px clamp(16px,3vw,28px) 0;padding:12px 16px;border-radius:16px;background:var(--sky);color:var(--ink);text-decoration:none;font-weight:700}.vid i{flex:none;width:40px;height:40px;border-radius:50%;background:var(--peach);display:grid;place-items:center}.vid i::after{content:'';border-left:13px solid #fff;border-block:8px solid transparent;margin-left:3px}.vid small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+.ch{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}.ch a{background:#fff;color:var(--ink);text-decoration:none;border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px}
 .go.light{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
 .ages{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;font-size:13px;color:var(--soft)}
 .ages span{background:var(--sky2);border-radius:999px;padding:2px 10px}
@@ -231,7 +233,7 @@ body.night .fly img.sora{animation-duration:7s}
 <footer>
   <div class="wrap">
     <div><h3>この帳面のこと</h3><p>子どもの「なんで？」に、年齢に合わせた言い方と、おうちで試せることをまとめています。答えは公的機関などの資料で確かめ、出典を付けています。体や健康についての質問は扱っていません。</p></div>
-    <div><h3>ソラノコの動画</h3><p>毎日ひとつ、「なんで？」を動画で出しています。予想をコメントで教えてください。答えは次の日に。</p></div>
+    <div><h3>ソラノコの動画</h3><p>毎日ひとつ、「なんで？」を動画で出しています。予想をコメントで教えてください。答えは次の日に。</p><p class="ch"><a href="https://www.youtube.com/@soranoko_ai_lab" target="_blank" rel="noopener">ユーチューブ</a><a href="https://www.tiktok.com/@soranoko_ai_lab" target="_blank" rel="noopener">ティックトック</a><a href="https://www.instagram.com/soranoko_ai_lab/" target="_blank" rel="noopener">インスタグラム</a></p></div>
     <div><h3>先生の1分ネタ帳</h3><p>同じ「なんで？」を、学校でいつ習うかとつなげた先生向けの帳面も、ただいま準備中です。</p><p>試作版（2026年12月）</p></div>
   </div>
 </footer>
@@ -258,6 +260,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const seg=('Segmenter' in Intl)?new Intl.Segmenter('ja',{granularity:'word'}):null;
 const phr=t=>{t=String(t);if(!seg)return esc(t);const out=[];for(const {segment:w} of seg.segment(t)){const prev=out[out.length-1]||'';const glue=out.length&&(/^[ぁ-ゖ]{1,2}$/.test(w)||/^[ー、。！？）」』・〜]+$/.test(w)||/^[ぁ-ゖ]*[、。！？）」』]+$/.test(w))&&!/^[おご]$/.test(w)&&prev!=='なんで';const open=out.length&&(/[（「『]$/.test(prev)||/^[おご]$/.test(prev)||(prev.length<=2&&/の$/.test(prev)&&prev!=='なんで'));if((glue||open)&&out.length)out[out.length-1]+=w;else out.push(w)}if(out[0]==='なんで')out[0]='<span class="nd">なんで</span>';else out[0]=`<span class="ph">${esc(out[0])}</span>`;return out[0]+out.slice(1).map(x=>`<span class="ph">${esc(x)}</span>`).join('')};
 const store={get(k,d){try{const v=localStorage.getItem('kotae.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('kotae.'+k,JSON.stringify(v))}catch(e){}}};
+const VID={1:'https://youtube.com/shorts/-K7i_2ssmG8'};
 const AGES=[['3〜4さい','1〜2文で、たとえる'],['5〜6さい','理由をひとつ'],['しょうがくせい','しくみの名前も']];
 const GEN=['すべて','こたえあり',...[...new Set(QS.map(q=>q.g))]];
 let saved=store.get('saved',[]),wants=store.get('wants',[]),age=store.get('age',0),gen='すべて',onlySaved=false;
@@ -296,6 +299,7 @@ function renderQ(n){
     h+=`<div class="tabs" role="tablist">${AGES.map((a,k)=>`<button type="button" role="tab" aria-selected="${k===age}" data-age="${k}">${a[0]}<small>${a[1]}</small></button>`).join('')}</div>
     <div class="ans" role="tabpanel"><img src="sora_s.webp" alt=""><p id="aT">${esc(q.a[age])}</p></div>
     <div class="tools"><button type="button" id="cp">こたえをコピー</button><button type="button" id="sv" aria-pressed="${isS}">${isS?'とっておきに入っています':'とっておきに入れる'}</button></div>
+    ${VID[q.n]?`<a class="vid" href="${VID[q.n]}" target="_blank" rel="noopener"><i></i><span>ソラノコの動画で見る<small>40秒ほどの短い動画です</small></span></a>`:''}
     <section class="sec"><h2>おうちでやってみよう</h2><p class="try">${esc(q.t)}</p></section>
     <section class="sec"><h2>出典</h2><ul class="src">${q.s.map(s=>`<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('')}</ul><p class="note">出典は海外の公的機関などのページです（外国語）。おうちでやってみようは、家庭や学校でよく行われる観察をもとに書いています。</p></section>`;
   }else{
