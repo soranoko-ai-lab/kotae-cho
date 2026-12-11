@@ -299,7 +299,7 @@ function renderQ(n){
     h+=`<div class="tabs" role="tablist">${AGES.map((a,k)=>`<button type="button" role="tab" aria-selected="${k===age}" data-age="${k}">${a[0]}<small>${a[1]}</small></button>`).join('')}</div>
     <div class="ans" role="tabpanel"><img src="sora_s.webp" alt=""><p id="aT">${esc(q.a[age])}</p></div>
     <div class="tools"><button type="button" id="cp">こたえをコピー</button><button type="button" id="sv" aria-pressed="${isS}">${isS?'とっておきに入っています':'とっておきに入れる'}</button></div>
-    ${VID[q.n]?`<a class="vid" href="${VID[q.n]}" target="_blank" rel="noopener"><i></i><span>ソラノコの動画で見る<small>40秒ほどの短い動画です</small></span></a>`:''}
+    ${VID[q.n]?`<a class="vid" href="${VID[q.n]}" target="_blank" rel="noopener"><i></i><span>ソラノコの動画で見る<small>1分かからない短い動画です</small></span></a>`:''}
     <section class="sec"><h2>おうちでやってみよう</h2><p class="try">${esc(q.t)}</p></section>
     <section class="sec"><h2>出典</h2><ul class="src">${q.s.map(s=>`<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('')}</ul><p class="note">出典は海外の公的機関などのページです（外国語）。おうちでやってみようは、家庭や学校でよく行われる観察をもとに書いています。</p></section>`;
   }else{
@@ -340,7 +340,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')$('sh').classList.re
 addEventListener('hashchange',()=>{route();applyTheme()});
 // ---- scene that follows the question's theme ----
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const BYQ={1:'sun',2:'dusk',3:'thunder',4:'rainbow',5:'snow',6:'cloud',7:'rain',8:'rain',9:'wind',10:'snow',11:'fog',12:'rain',13:'snow',14:'sun',15:'cloud',19:'sun',21:'sun',34:'fog',35:'fog',36:'bubble',37:'bubble',47:'firefly',56:'leaf',57:'green',62:'fluff',68:'dusk',83:'bubble',89:'cloud',94:'night'};
+const BYQ={101:'cloud',1:'sun',2:'dusk',3:'thunder',4:'rainbow',5:'snow',6:'cloud',7:'rain',8:'rain',9:'wind',10:'snow',11:'fog',12:'rain',13:'snow',14:'sun',15:'cloud',19:'sun',21:'sun',34:'fog',35:'fog',36:'bubble',37:'bubble',47:'firefly',56:'leaf',57:'green',62:'fluff',68:'dusk',83:'bubble',89:'cloud',94:'night'};
 const BYG={'空と天気':'cloud','宇宙':'night','海と水':'sea','生きもの':'green','植物':'petal','身のまわりのもの':'spark','食べもの':'bubble','乗りもの・機械':'wind','くらし・ころば':'sun','くらし・ことば':'sun'};
 const NIGHT=new Set(['night','firefly']);
 const sceneOf=q=>BYQ[q.n]||BYG[q.g]||'sun';
