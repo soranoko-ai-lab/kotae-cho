@@ -260,7 +260,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const seg=('Segmenter' in Intl)?new Intl.Segmenter('ja',{granularity:'word'}):null;
 const phr=t=>{t=String(t);if(!seg)return esc(t);const out=[];for(const {segment:w} of seg.segment(t)){const prev=out[out.length-1]||'';const glue=out.length&&(/^[ぁ-ゖ]{1,2}$/.test(w)||/^[ー、。！？）」』・〜]+$/.test(w)||/^[ぁ-ゖ]*[、。！？）」』]+$/.test(w))&&!/^[おご]$/.test(w)&&prev!=='なんで';const open=out.length&&(/[（「『]$/.test(prev)||/^[おご]$/.test(prev)||(prev.length<=2&&/の$/.test(prev)&&prev!=='なんで'));if((glue||open)&&out.length)out[out.length-1]+=w;else out.push(w)}if(out[0]==='なんで')out[0]='<span class="nd">なんで</span>';else out[0]=`<span class="ph">${esc(out[0])}</span>`;return out[0]+out.slice(1).map(x=>`<span class="ph">${esc(x)}</span>`).join('')};
 const store={get(k,d){try{const v=localStorage.getItem('kotae.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('kotae.'+k,JSON.stringify(v))}catch(e){}}};
-const VID={1:'https://www.youtube.com/shorts/fcpBJzPg22M'};
+const VID={1:'https://www.youtube.com/shorts/fcpBJzPg22M',2:'https://www.youtube.com/shorts/oKTKcTriFr0'};
 const AGES=[['3〜4さい','1〜2文で、たとえる'],['5〜6さい','理由をひとつ'],['しょうがくせい','しくみの名前も']];
 const GEN=['すべて','こたえあり',...[...new Set(QS.map(q=>q.g))]];
 let saved=store.get('saved',[]),wants=store.get('wants',[]),age=store.get('age',0),gen='すべて',onlySaved=false;
